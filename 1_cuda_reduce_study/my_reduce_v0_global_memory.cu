@@ -5,14 +5,38 @@
 
 #define THREAD_PER_BLOCK 256
 
-__global__ void reduce(float *d_in,float *d_out) {
-    
+__global__ void reduce(float *d_input, float *d_out) {
+    float *input_begin = d_input + blockDim.x * blockIdx.x; // 计算每一个block reduce块的起始地址
+
+    //朴素写法
+
+    // int idx = threadIdx.x;
+    // if (idx == 0 || idx == 2 || idx == 4 || idx == 6 ) {
+    //     input_begin[idx] += input_begin[idx + 1];
+    // }
+    // if (idx == 0 || idx == 4 ) {
+    //     input_begin[idx] += input_begin[idx + 2];
+    // }
+    // if (idx == 0) {
+    //     input_begin[idx] += input_begin[idx + 4];
+    // }
+    int idx = threadIdx.x;
+    for (int i=1; i<blockDim.x; i*=2) {
+        if (idx % (i * 2) == 0) {
+            input_begin[idx] += input_begin[idx + i];
+        }
+        __syncthreads();
+    }
+    if (idx == 0) {
+        d_out[blockIdx.x] = input_begin[0];
+    }
 }
 
 bool check(float *out,float *res,int n){
     for(int i=0;i<n;i++){
-        if(abs(out[i] - res[i]) > 0.005)
+        if(abs(out[i] - res[i]) > 0.005) {
             return false;
+        }
     }
     return true;
 }
