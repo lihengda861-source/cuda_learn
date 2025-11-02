@@ -1,3 +1,4 @@
 
-
+nvcc my_reduce_v1_share_memory.cu -o my_reduce_v0_global_memory
 nvcc my_reduce_v0_global_memory.cu -o my_reduce_v0_global_memory
+nvcc my_reduce_v2_no_divergence_branch.cu -o my_reduce_v2_no_divergence_branch

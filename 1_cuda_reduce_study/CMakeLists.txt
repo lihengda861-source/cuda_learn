@@ -7,3 +7,19 @@ target_link_libraries(my_reduce_v0_global_memory PRIVATE CUDA::cudart ${CUDA_cub
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_options(my_reduce_v0_global_memory PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
 endif()
+
+add_executable(my_reduce_v1_share_memory my_reduce_v1_share_memory.cu)
+
+target_link_libraries(my_reduce_v1_share_memory PRIVATE CUDA::cudart ${CUDA_cublas_LIBRARY})
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(my_reduce_v1_share_memory PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
+endif()
+
+add_executable(my_reduce_v2_no_divergence_branch my_reduce_v2_no_divergence_branch.cu)
+
+target_link_libraries(my_reduce_v2_no_divergence_branch PRIVATE CUDA::cudart ${CUDA_cublas_LIBRARY})
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_options(my_reduce_v2_no_divergence_branch PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
+endif()

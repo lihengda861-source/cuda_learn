@@ -7,7 +7,7 @@
 
 __global__ void reduce(float *d_input, float *d_out) {
     float *input_begin = d_input + blockDim.x * blockIdx.x; // 计算每一个block reduce块的起始地址
-
+    
     //朴素写法
 
     // int idx = threadIdx.x;
